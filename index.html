@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Orbit</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Typing Orbit 3D sphere visualizer"></canvas>
+      <section class="app-title" aria-label="Application title">
+        <span class="eyebrow">Typing Orbit</span>
+        <strong>Focus Mode</strong>
+      </section>
+      <section id="score-panel" class="score-panel" aria-label="Typing score panel"></section>
+      <section id="debug-panel" class="debug-panel" aria-label="Debug panel"></section>
+      <section class="typing-wrap" aria-label="Typing target">
+        <div id="typing-box" class="typing-box"></div>
+        <p id="typing-status" class="typing-status">Start typing to begin.</p>
+      </section>
+      <button id="explore-button" class="explore-button" type="button">Khám phá chỉ số</button>
+      <button id="reset-button" class="reset-button" type="button">Reset</button>
+      <section
+        id="stats-modal"
+        class="stats-modal"
+        aria-label="Player statistics"
+        aria-modal="true"
+        role="dialog"
+        hidden
+      >
+        <div class="stats-backdrop" data-close-modal></div>
+        <article class="stats-card">
+          <button class="stats-close" type="button" aria-label="Close" data-close-modal>×</button>
+          <p class="stats-kicker">Player Index</p>
+          <h2>Typing Profile</h2>
+          <div id="stats-modal-content" class="stats-modal-content"></div>
+        </article>
+      </section>
+      <section
+        id="reset-confirm-modal"
+        class="stats-modal"
+        aria-label="Reset confirmation"
+        aria-modal="true"
+        role="dialog"
+        hidden
+      >
+        <div class="stats-backdrop" data-close-reset-modal></div>
+        <article class="stats-card reset-card">
+          <button class="stats-close" type="button" aria-label="Close" data-close-reset-modal>
+            ×
+          </button>
+          <p class="stats-kicker">Reset Orbit</p>
+          <h2>Reset all progress?</h2>
+          <p class="reset-copy">
+            This clears the current session, saved highscores, best stats, and recent record history.
+          </p>
+          <div class="reset-actions">
+            <button class="secondary-action" type="button" data-close-reset-modal>Cancel</button>
+            <button id="confirm-reset-button" class="danger-action" type="button">
+              Reset everything
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
