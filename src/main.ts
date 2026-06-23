@@ -16,6 +16,7 @@ const statsModal = document.querySelector<HTMLElement>('#stats-modal');
 const statsModalContent = document.querySelector<HTMLElement>('#stats-modal-content');
 const resetConfirmModal = document.querySelector<HTMLElement>('#reset-confirm-modal');
 const confirmResetButton = document.querySelector<HTMLButtonElement>('#confirm-reset-button');
+const mobileInput = document.querySelector<HTMLInputElement>('#mobile-input');
 
 if (
   !canvas ||
@@ -28,7 +29,8 @@ if (
   !statsModal ||
   !statsModalContent ||
   !resetConfirmModal ||
-  !confirmResetButton
+  !confirmResetButton ||
+  !mobileInput
 ) {
   throw new Error('Typing Orbit failed to find required DOM nodes.');
 }
@@ -39,6 +41,7 @@ const statsModalContentEl = statsModalContent;
 const resetButtonEl = resetButton;
 const resetConfirmModalEl = resetConfirmModal;
 const confirmResetButtonEl = confirmResetButton;
+const mobileInputEl = mobileInput;
 const sceneController = createScene(canvas);
 const typingEngine = new TypingEngine();
 const hud = new Hud(typingBox, scorePanel, typingStatus, debugPanel);
@@ -74,28 +77,34 @@ window.addEventListener('keydown', (event) => {
     return;
   }
 
-  event.preventDefault();
-  const result = typingEngine.handleKey(event.key);
-
-  if (!result.accepted) {
+  if (event.target === mobileInputEl) {
     return;
   }
 
-  sceneController.pulseSystem.trigger({
-    key: result.key,
-    isCorrect: result.isCorrect,
-    combo: typingEngine.state.combo,
-  });
+  event.preventDefault();
+  processTypedKey(event.key);
+});
 
-  if (result.completedLine) {
-    hud.showStatus('New line loaded.', 'correct');
-  } else if (result.isCorrect) {
-    hud.showStatus(`Correct - combo ${typingEngine.state.combo}`, 'correct');
-  } else {
-    hud.showStatus('Wrong key - keep going.', 'wrong');
+mobileInputEl.addEventListener('input', () => {
+  if (isStatsModalOpen || isResetModalOpen) {
+    mobileInputEl.value = '';
+    return;
   }
 
-  hud.render(typingEngine.state, sceneController.pulseSystem.activePulses, fps, DEBUG);
+  const inputValue = mobileInputEl.value;
+  mobileInputEl.value = '';
+
+  for (const key of Array.from(inputValue)) {
+    processTypedKey(key);
+  }
+});
+
+typingBox.addEventListener('pointerdown', () => {
+  focusMobileInput();
+});
+
+typingStatus.addEventListener('pointerdown', () => {
+  focusMobileInput();
 });
 
 resetButtonEl.addEventListener('click', () => {
@@ -154,6 +163,38 @@ function animate(now: number): void {
 }
 
 requestAnimationFrame(animate);
+
+function processTypedKey(key: string): void {
+  const result = typingEngine.handleKey(key);
+
+  if (!result.accepted) {
+    return;
+  }
+
+  sceneController.pulseSystem.trigger({
+    key: result.key,
+    isCorrect: result.isCorrect,
+    combo: typingEngine.state.combo,
+  });
+
+  if (result.completedLine) {
+    hud.showStatus('New line loaded.', 'correct');
+  } else if (result.isCorrect) {
+    hud.showStatus(`Correct - combo ${typingEngine.state.combo}`, 'correct');
+  } else {
+    hud.showStatus('Wrong key - keep going.', 'wrong');
+  }
+
+  hud.render(typingEngine.state, sceneController.pulseSystem.activePulses, fps, DEBUG);
+}
+
+function focusMobileInput(): void {
+  if (isStatsModalOpen || isResetModalOpen) {
+    return;
+  }
+
+  mobileInputEl.focus({ preventScroll: true });
+}
 
 function openStatsModal(): void {
   if (isStatsModalOpen || isStatsModalAnimating || isResetModalOpen || isResetModalAnimating) {

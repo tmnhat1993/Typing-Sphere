@@ -18,6 +18,11 @@
   - Typing box must not wrap lines or break words.
   - Current CSS uses `white-space: nowrap`, `word-break: keep-all`, hidden scrollbar, and auto-scrolls to the current character.
   - Wrong keystrokes mark the current character red and still advance to the next character.
+  - Mobile support:
+    - `#mobile-input` is a hidden input used to open the virtual keyboard.
+    - Tapping the typing box or status focuses the hidden input.
+    - Mobile input events feed the same typing pipeline as desktop keydown.
+    - Mobile layout uses compact HUD, safe-area bottom controls, and single-line typing.
 - Stats modal:
   - Button: `#explore-button` with label `Khám phá chỉ số`.
   - Modal: `#stats-modal`.
